@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLScancode;
 
 public class DebugPropertiesPlusClient implements ClientModInitializer {
     public static @Nullable KeyMapping screenOpenKey;
@@ -21,8 +21,8 @@ public class DebugPropertiesPlusClient implements ClientModInitializer {
     public void onInitializeClient() {
         screenOpenKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "eu.jacobsjo.debugPropertiesPlus.key.openScreen",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_F7,
+                InputConstants.Type.KEYBOARD,
+                SDLScancode.SDL_SCANCODE_F7,
                 KeyMapping.Category.DEBUG
         ));
 

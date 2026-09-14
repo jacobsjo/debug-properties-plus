@@ -23,14 +23,14 @@ public class CreateWorldScreenMoreTabMixin {
     @Shadow @Final CreateWorldScreen this$0;
 
     @Inject(method = "<init>", at=@At("TAIL"))
-    public void init(CreateWorldScreen createWorldScreen, CallbackInfo ci, @Local GridLayout.RowHelper rowHelper){
-        rowHelper.addChild(
+    public void init(CallbackInfo ci, @Local(name = "helper") GridLayout.RowHelper helper){
+        helper.addChild(
             Button.builder(
                     DEBUG_PROPERTIES_LABEL,
-                    button -> minecraft.setScreen(
+                    button -> minecraft.gui.setScreen(
                             new DebugPropertyScreen(
                                     true,
-                                    () -> minecraft.setScreen(this$0)
+                                    () -> minecraft.gui.setScreen(this$0)
                             )
                     )
             ).width(210).build()

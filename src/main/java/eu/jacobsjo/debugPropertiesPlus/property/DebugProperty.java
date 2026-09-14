@@ -165,12 +165,12 @@ public class DebugProperty<T> implements Comparable<DebugProperty<?>> {
         createBoolean("KEEP_JIGSAW_BLOCKS_DURING_STRUCTURE_GEN", PER_WORLD,  v -> SharedConstants.DEBUG_KEEP_JIGSAW_BLOCKS_DURING_STRUCTURE_GEN = v);
         createBoolean("DONT_SAVE_WORLD", PER_WORLD,  v -> SharedConstants.DEBUG_DONT_SAVE_WORLD = v);
         createBoolean("LARGE_DRIPSTONE", PER_WORLD,  v -> SharedConstants.DEBUG_LARGE_DRIPSTONE = v);
-        createBoolean("CARVERS", PER_WORLD,  v -> SharedConstants.DEBUG_CARVERS = v);
         createBoolean("ORE_VEINS", PER_WORLD,  v -> SharedConstants.DEBUG_ORE_VEINS = v);
         createBoolean("SCULK_CATALYST", PER_WORLD,  v -> SharedConstants.DEBUG_SCULK_CATALYST = v);
         createBoolean("BYPASS_REALMS_VERSION_CHECK", CLIENT, v -> SharedConstants.DEBUG_BYPASS_REALMS_VERSION_CHECK = v);
         createBoolean("SOCIAL_INTERACTIONS", CLIENT, v -> SharedConstants.DEBUG_SOCIAL_INTERACTIONS = v);
         createBoolean("CHAT_DISABLED", CLIENT, v -> SharedConstants.DEBUG_CHAT_DISABLED = v);
+        createBoolean("CHAT_FRIENDS_ONLY", CLIENT,  v -> SharedConstants.DEBUG_CHAT_FRIENDS_ONLY = v);
         createBoolean("VALIDATE_RESOURCE_PATH_CASE", SERVER,  v -> SharedConstants.DEBUG_VALIDATE_RESOURCE_PATH_CASE = v);
         createBoolean("UNLOCK_ALL_TRADES", PER_WORLD,  v -> SharedConstants.DEBUG_UNLOCK_ALL_TRADES = v);
         createBoolean("BREEZE_MOB", RENDERER,  v -> SharedConstants.DEBUG_BREEZE_MOB = v);
@@ -184,7 +184,6 @@ public class DebugProperty<T> implements Comparable<DebugProperty<?>> {
         createBoolean("VERBOSE_COMMAND_ERRORS", SERVER,  v -> SharedConstants.DEBUG_VERBOSE_COMMAND_ERRORS = v);
         createBoolean("DEV_COMMANDS", SERVER_REQUIRES_RELOAD,  v -> SharedConstants.DEBUG_DEV_COMMANDS = v);
         createBoolean("ACTIVE_TEXT_AREAS", CLIENT, v -> SharedConstants.DEBUG_ACTIVE_TEXT_AREAS = v);
-        createBoolean("PREFER_WAYLAND", CLIENT, v -> SharedConstants.DEBUG_PREFER_WAYLAND = v);
         createBoolean("IGNORE_LOCAL_MOB_CAP", PER_WORLD,  v -> SharedConstants.DEBUG_IGNORE_LOCAL_MOB_CAP = v);
         createBoolean("DISABLE_LIQUID_SPREADING", PER_WORLD,  v -> SharedConstants.DEBUG_DISABLE_LIQUID_SPREADING = v);
         createBoolean("AQUIFERS", PER_WORLD,  v -> SharedConstants.DEBUG_AQUIFERS = v);
@@ -208,5 +207,7 @@ public class DebugProperty<T> implements Comparable<DebugProperty<?>> {
         createBoolean("WORLD_RECREATE", CLIENT, v -> SharedConstants.DEBUG_WORLD_RECREATE = v);
         createBoolean("SHOW_SERVER_DEBUG_VALUES", SINGLEPLAYER,  v -> SharedConstants.DEBUG_SHOW_SERVER_DEBUG_VALUES = v);
         createBoolean("FEATURE_COUNT", SERVER,  v -> SharedConstants.DEBUG_FEATURE_COUNT = v);
+        createBoolean("CALCULATE_SOLID", SERVER,  v -> SharedConstants.DEBUG_CALCULATE_SOLID = v);
+        createBoolean("ENABLE_FARLANDS", PER_WORLD,  v -> SharedConstants.DEBUG_ENABLE_FARLANDS = v);
     }
 }

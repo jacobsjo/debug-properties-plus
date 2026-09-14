@@ -109,7 +109,7 @@ public class DebugPropertyScreen extends Screen {
         if (this.exitCallback != null){
             this.exitCallback.run();
         } else {
-            this.minecraft.setScreen(null);
+            this.minecraft.gui.setScreen(null);
         }
     }
 

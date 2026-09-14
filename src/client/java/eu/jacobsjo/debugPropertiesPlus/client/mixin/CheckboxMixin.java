@@ -31,7 +31,7 @@ public abstract class CheckboxMixin extends AbstractWidget implements Toggleable
     }
 
     @Inject(method = "onPress", at = @At("HEAD"), cancellable = true)
-    public void onPress(InputWithModifiers inputWithModifiers, CallbackInfo ci){
+    public void onPress(InputWithModifiers input, CallbackInfo ci){
         if (!this.active){
             ci.cancel();
         }

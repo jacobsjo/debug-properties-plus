@@ -20,16 +20,17 @@ public class KeyboardHandlerMixin {
     private Minecraft minecraft;
 
     @Inject(method = "handleDebugKeys", at= @At("TAIL"), cancellable = true)
-    public void handleDebugKeys(KeyEvent keyEvent, CallbackInfoReturnable<Boolean> cir){
-        if (DebugPropertiesPlusClient.screenOpenKey.matches(keyEvent)){
-            if (this.minecraft.screen instanceof DebugPropertyScreen) {
-                this.minecraft.screen.onClose();
+    public void handleDebugKeys(KeyEvent event, CallbackInfoReturnable<Boolean> cir){
+        assert DebugPropertiesPlusClient.screenOpenKey != null;
+        if (DebugPropertiesPlusClient.screenOpenKey.matches(event)){
+            if (this.minecraft.gui.screen() instanceof DebugPropertyScreen) {
+                this.minecraft.gui.screen().onClose();
             } else if (this.minecraft.canInterruptScreen()) {
-                if (this.minecraft.screen != null) {
-                    this.minecraft.screen.onClose();
+                if (this.minecraft.gui.screen() != null) {
+                    this.minecraft.gui.screen().onClose();
                 }
 
-                this.minecraft.setScreen(new DebugPropertyScreen(false, null));
+                this.minecraft.gui.setScreen(new DebugPropertyScreen(false, null));
             }
 
             cir.setReturnValue(true);
