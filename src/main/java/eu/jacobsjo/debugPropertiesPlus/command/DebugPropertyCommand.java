@@ -5,6 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import eu.jacobsjo.debugPropertiesPlus.DebugPropertiesPlus;
 import eu.jacobsjo.debugPropertiesPlus.property.DebugProperty;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -13,7 +14,7 @@ public class DebugPropertyCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> commandDispatcher, Commands.CommandSelection environment){
         LiteralArgumentBuilder<CommandSourceStack> builder = Commands.literal("debugproperty")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
 
         DebugProperty.PROPERTIES.forEach((key, property) -> {
             if (property.config.perWorld() || (environment.includeDedicated && property.config.onDedicatedServer())) {

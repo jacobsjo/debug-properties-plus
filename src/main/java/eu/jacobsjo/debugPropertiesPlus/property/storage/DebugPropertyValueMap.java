@@ -19,7 +19,7 @@ public class DebugPropertyValueMap {
         ).xmap(map -> new DebugPropertyValueMap(map, predicate), ps -> ps.values);
     }
 
-    public static StreamCodec<ByteBuf, DebugPropertyValueMap> STREAM_CODEC = ByteBufCodecs.fromCodec(codec(p -> true));
+    public static StreamCodec<ByteBuf, DebugPropertyValueMap> STREAM_CODEC = ByteBufCodecs.fromCodecTrusted(codec(p -> true));
 
     private final Predicate<DebugProperty<?>> predicate;
     private final Map<DebugProperty<?>, Object> values;

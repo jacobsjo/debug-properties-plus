@@ -256,7 +256,7 @@ public class DebugPropertyScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             graphics.text(DebugPropertyScreen.this.minecraft.font, category.text, this.getContentX(), this.getContentY() + 5, -1);
 
             if (warningLayout != null){
@@ -266,7 +266,7 @@ public class DebugPropertyScreen extends Screen {
                 warningLayout.setX(x);
                 warningLayout.setY(y + 16);
                 warningLayout.arrangeElements();
-                warningLayout.visitWidgets(w->w.extractRenderState(graphics, mouseX, mouseY, a));
+                warningLayout.visitWidgets(w->w.extractRenderState(graphics));
             }
         }
 
@@ -324,14 +324,14 @@ public class DebugPropertyScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             int x = this.getContentX();
             int y = this.getContentY();
 
             this.nameLayout.setX(x);
             this.nameLayout.setY(y);
             this.nameLayout.arrangeElements();
-            this.nameLayout.visitWidgets(w->w.extractRenderState(graphics, mouseX, mouseY, a));
+            this.nameLayout.visitWidgets(w->w.extractRenderState(graphics));
         }
     }
 
@@ -356,12 +356,12 @@ public class DebugPropertyScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-            super.extractContent(graphics, mouseX, mouseY, hovered, a);
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+            super.extractContent(graphics, hovered);
 
             this.checkbox.setX(this.getContentX() + this.getContentWidth() - this.checkbox.getWidth());
             this.checkbox.setY(this.getContentY());
-            this.checkbox.extractRenderState(graphics, mouseX, mouseY, a);
+            this.checkbox.extractRenderState(graphics);
         }
 
         public void refreshEntry() {
@@ -394,12 +394,12 @@ public class DebugPropertyScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-            super.extractContent(graphics, mouseX, mouseY, hovered, a);
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+            super.extractContent(graphics, hovered);
 
             this.editbox.setX(this.getContentX() + this.getContentWidth() - this.editbox.getWidth());
             this.editbox.setY(this.getContentY());
-            this.editbox.extractRenderState(graphics, mouseX, mouseY, a);
+            this.editbox.extractRenderState(graphics);
         }
 
         public void refreshEntry() {

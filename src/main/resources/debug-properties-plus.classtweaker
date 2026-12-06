@@ -30,8 +30,7 @@ mutable field net/minecraft/SharedConstants DEBUG_BLOCK_BREAK Z
 mutable field net/minecraft/SharedConstants DEBUG_MONITOR_TICK_TIMES Z
 mutable field net/minecraft/SharedConstants DEBUG_KEEP_JIGSAW_BLOCKS_DURING_STRUCTURE_GEN Z
 mutable field net/minecraft/SharedConstants DEBUG_DONT_SAVE_WORLD Z
-mutable field net/minecraft/SharedConstants DEBUG_LARGE_DRIPSTONE Z
-mutable field net/minecraft/SharedConstants DEBUG_ORE_VEINS Z
+mutable field net/minecraft/SharedConstants DEBUG_LARGE_SPELEOTHEM Z
 mutable field net/minecraft/SharedConstants DEBUG_SCULK_CATALYST Z
 mutable field net/minecraft/SharedConstants DEBUG_BYPASS_REALMS_VERSION_CHECK Z
 mutable field net/minecraft/SharedConstants DEBUG_SOCIAL_INTERACTIONS Z
@@ -53,7 +52,6 @@ mutable field net/minecraft/SharedConstants DEBUG_ACTIVE_TEXT_AREAS Z
 mutable field net/minecraft/SharedConstants DEBUG_SIMULATE_LIBRARY_LOAD_FAILURE Z
 mutable field net/minecraft/SharedConstants DEBUG_IGNORE_LOCAL_MOB_CAP Z
 mutable field net/minecraft/SharedConstants DEBUG_DISABLE_LIQUID_SPREADING Z
-mutable field net/minecraft/SharedConstants DEBUG_AQUIFERS Z
 mutable field net/minecraft/SharedConstants DEBUG_JFR_PROFILING_ENABLE_LEVEL_LOADING Z
 mutable field net/minecraft/SharedConstants DEBUG_ENTITY_BLOCK_INTERSECTION Z
 #GENERATE_SQUARE_TERRAIN_WITHOUT_NOISE doesn't need AW as its not final
@@ -64,10 +62,7 @@ mutable field net/minecraft/SharedConstants DEBUG_DISABLE_SURFACE Z
 mutable field net/minecraft/SharedConstants DEBUG_DISABLE_CARVERS Z
 mutable field net/minecraft/SharedConstants DEBUG_DISABLE_STRUCTURES Z
 mutable field net/minecraft/SharedConstants DEBUG_DISABLE_FEATURES Z
-mutable field net/minecraft/SharedConstants DEBUG_DISABLE_ORE_VEINS Z
 mutable field net/minecraft/SharedConstants DEBUG_DISABLE_BLENDING Z
-mutable field net/minecraft/SharedConstants DEBUG_DISABLE_BELOW_ZERO_RETROGENERATION Z
-mutable field net/minecraft/SharedConstants DEBUG_SUBTITLES Z
 mutable field net/minecraft/SharedConstants DEBUG_FAKE_LATENCY_MS I
 mutable field net/minecraft/SharedConstants DEBUG_FAKE_JITTER_MS I
 #COMMAND_STACK_TRACES doesn't need AW as we write to CommandSyntaxException.ENABLE_COMMAND_STACK_TRACES directly
@@ -76,4 +71,6 @@ mutable field net/minecraft/SharedConstants DEBUG_SHOW_SERVER_DEBUG_VALUES Z
 mutable field net/minecraft/SharedConstants DEBUG_FEATURE_COUNT Z
 mutable field net/minecraft/SharedConstants DEBUG_CALCULATE_SOLID Z
 mutable field net/minecraft/SharedConstants DEBUG_ENABLE_FARLANDS Z
+mutable field net/minecraft/SharedConstants DEBUG_DISABLE_RUNTIME_MONOMORPHIZATION Z
+mutable field net/minecraft/SharedConstants DEBUG_DUMP_RUNTIME_MONOMORPHIC_CLASSES Z
 

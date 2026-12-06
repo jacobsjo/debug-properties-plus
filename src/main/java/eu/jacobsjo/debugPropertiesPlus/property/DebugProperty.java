@@ -1,14 +1,14 @@
 package eu.jacobsjo.debugPropertiesPlus.property;
 
 import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import eu.jacobsjo.debugPropertiesPlus.DebugPropertiesPlus;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.SharedConstants;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -111,7 +111,7 @@ public class DebugProperty<T> implements Comparable<DebugProperty<?>> {
         String propertyString = System.getProperty("MC_DEBUG_" + name);
         boolean defaulValue = ENABLED && propertyString != null && (propertyString.isEmpty() || Boolean.parseBoolean(propertyString));
 
-        create(Boolean.class, Codec.BOOL, ByteBufCodecs.BOOL, BoolArgumentType.bool(), name, config, setter, defaulValue);
+        create(Boolean.class, Codec.BOOL, ByteBufCodecs.BOOL, BooleanArgument.bool(), name, config, setter, defaulValue);
     }
 
     @SuppressWarnings("SameParameterValue")
@@ -123,7 +123,7 @@ public class DebugProperty<T> implements Comparable<DebugProperty<?>> {
         String propertyString = System.getProperty("MC_DEBUG_" + name);
         int defaulValue = (!ENABLED || propertyString == null) ? 0 : Integer.parseInt(propertyString);
 
-        create(Integer.class, Codec.INT, ByteBufCodecs.INT, IntegerArgumentType.integer(), name, config, setter, defaulValue);
+        create(Integer.class, Codec.INT, ByteBufCodecs.INT, IntegerArgument.integer(), name, config, setter, defaulValue);
     }
 
     private static final DebugPropertyConfig CLIENT = new DebugPropertyConfig.Builder().build();
@@ -164,8 +164,7 @@ public class DebugProperty<T> implements Comparable<DebugProperty<?>> {
         createBoolean("MONITOR_TICK_TIMES", SERVER,  v -> SharedConstants.DEBUG_MONITOR_TICK_TIMES = v);
         createBoolean("KEEP_JIGSAW_BLOCKS_DURING_STRUCTURE_GEN", PER_WORLD,  v -> SharedConstants.DEBUG_KEEP_JIGSAW_BLOCKS_DURING_STRUCTURE_GEN = v);
         createBoolean("DONT_SAVE_WORLD", PER_WORLD,  v -> SharedConstants.DEBUG_DONT_SAVE_WORLD = v);
-        createBoolean("LARGE_DRIPSTONE", PER_WORLD,  v -> SharedConstants.DEBUG_LARGE_DRIPSTONE = v);
-        createBoolean("ORE_VEINS", PER_WORLD,  v -> SharedConstants.DEBUG_ORE_VEINS = v);
+        createBoolean("LARGE_SPELEOTHEM", PER_WORLD,  v -> SharedConstants.DEBUG_LARGE_SPELEOTHEM = v);
         createBoolean("SCULK_CATALYST", PER_WORLD,  v -> SharedConstants.DEBUG_SCULK_CATALYST = v);
         createBoolean("BYPASS_REALMS_VERSION_CHECK", CLIENT, v -> SharedConstants.DEBUG_BYPASS_REALMS_VERSION_CHECK = v);
         createBoolean("SOCIAL_INTERACTIONS", CLIENT, v -> SharedConstants.DEBUG_SOCIAL_INTERACTIONS = v);
@@ -186,7 +185,6 @@ public class DebugProperty<T> implements Comparable<DebugProperty<?>> {
         createBoolean("ACTIVE_TEXT_AREAS", CLIENT, v -> SharedConstants.DEBUG_ACTIVE_TEXT_AREAS = v);
         createBoolean("IGNORE_LOCAL_MOB_CAP", PER_WORLD,  v -> SharedConstants.DEBUG_IGNORE_LOCAL_MOB_CAP = v);
         createBoolean("DISABLE_LIQUID_SPREADING", PER_WORLD,  v -> SharedConstants.DEBUG_DISABLE_LIQUID_SPREADING = v);
-        createBoolean("AQUIFERS", PER_WORLD,  v -> SharedConstants.DEBUG_AQUIFERS = v);
         createBoolean("JFR_PROFILING_ENABLE_LEVEL_LOADING", SERVER,  v -> SharedConstants.DEBUG_JFR_PROFILING_ENABLE_LEVEL_LOADING = v);
         createBoolean("ENTITY_BLOCK_INTERSECTION", RENDERER,  v -> SharedConstants.DEBUG_ENTITY_BLOCK_INTERSECTION = v);
         createBoolean("GENERATE_SQUARE_TERRAIN_WITHOUT_NOISE", PER_WORLD,  v -> SharedConstants.debugGenerateSquareTerrainWithoutNoise = v);
@@ -197,10 +195,7 @@ public class DebugProperty<T> implements Comparable<DebugProperty<?>> {
         createBoolean("DISABLE_CARVERS", PER_WORLD,  v -> SharedConstants.DEBUG_DISABLE_CARVERS = v);
         createBoolean("DISABLE_STRUCTURES", PER_WORLD,  v -> SharedConstants.DEBUG_DISABLE_STRUCTURES = v);
         createBoolean("DISABLE_FEATURES", PER_WORLD,  v -> SharedConstants.DEBUG_DISABLE_FEATURES = v);
-        createBoolean("DISABLE_ORE_VEINS", PER_WORLD,  v -> SharedConstants.DEBUG_DISABLE_ORE_VEINS = v);
         createBoolean("DISABLE_BLENDING", PER_WORLD,  v -> SharedConstants.DEBUG_DISABLE_BLENDING = v);
-        createBoolean("DISABLE_BELOW_ZERO_RETROGENERATION", PER_WORLD,  v -> SharedConstants.DEBUG_DISABLE_BELOW_ZERO_RETROGENERATION = v);
-        createBoolean("SUBTITLES", CLIENT, v -> SharedConstants.DEBUG_SUBTITLES = v);
         createInteger("FAKE_LATENCY_MS", SERVER,  v -> SharedConstants.DEBUG_FAKE_LATENCY_MS = v);
         createInteger("FAKE_JITTER_MS", SERVER,  v -> SharedConstants.DEBUG_FAKE_JITTER_MS = v);
         createBoolean("COMMAND_STACK_TRACES", SERVER,  v -> CommandSyntaxException.ENABLE_COMMAND_STACK_TRACES = v);
@@ -209,5 +204,7 @@ public class DebugProperty<T> implements Comparable<DebugProperty<?>> {
         createBoolean("FEATURE_COUNT", SERVER,  v -> SharedConstants.DEBUG_FEATURE_COUNT = v);
         createBoolean("CALCULATE_SOLID", SERVER,  v -> SharedConstants.DEBUG_CALCULATE_SOLID = v);
         createBoolean("ENABLE_FARLANDS", PER_WORLD,  v -> SharedConstants.DEBUG_ENABLE_FARLANDS = v);
+        createBoolean("DISABLE_RUNTIME_MONOMORPHIZATION", SERVER,  v -> SharedConstants.DEBUG_DISABLE_RUNTIME_MONOMORPHIZATION = v);
+        createBoolean("DUMP_RUNTIME_MONOMORPHIC_CLASSES", SERVER,  v -> SharedConstants.DEBUG_DUMP_RUNTIME_MONOMORPHIC_CLASSES = v);
     }
 }
